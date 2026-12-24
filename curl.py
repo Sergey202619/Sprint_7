@@ -1,2 +1,2 @@
 
-BASE_URL = 'https://qa-scooter.praktikum-services.ru'
+BASE_URL = 'https://qa-scooter.education-services.ru'

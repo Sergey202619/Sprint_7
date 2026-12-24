@@ -9,3 +9,6 @@ class ApiMethods:
 
     def creating_courier(self, payload):
         return requests.post(f"{BASE_URL}/api/v1/courier", json=payload )
+
+    def delete_courier(self, id):
+        return requests.delete(f"{BASE_URL}/api/v1/courier/{id}")
