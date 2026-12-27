@@ -1,6 +1,7 @@
 
 import pytest
 from api_methods import ApiMethods
+from data import *
 
 @pytest.fixture
 def api():
@@ -8,11 +9,8 @@ def api():
 
 @pytest.fixture
 def courier_cleanup(api):
-    # Словарь, который тест заполнит своими данными
     holder = {}
     yield holder
-
-    # Teardown: чистим то, что создал тест
     try:
         if "login" in holder:
             resp = api.login({
@@ -27,4 +25,14 @@ def courier_cleanup(api):
     except Exception:
         pass
 
-
+@pytest.fixture
+def courier_registration(api):
+    login = Courier.generate_random_string(5)
+    password = Courier.generate_random_string(5)
+    firstName = Courier.generate_random_string(5)
+    data = {'login': login, 'password': password, 'firstName': firstName}
+    response = api.creating_courier(data)
+    if response.status_code != 201:
+        raise Exception(f"Ошибка регистрации: {response.status_code}")
+    
+    return {'login': login, 'password': password}
