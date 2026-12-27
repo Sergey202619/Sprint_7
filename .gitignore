@@ -16,9 +16,7 @@ __pycache__/
 coverage.xml
 htmlcov/
 
-# Allure (обязательно не коммитить!)
-allure-results/
-allure-report/
+
 
 # Selenium / WebDriver
 geckodriver.log
